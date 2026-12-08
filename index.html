@@ -2,261 +2,325 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planning de révisions PCEO1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<meta name="theme-color" content="#0f172a">
+<title>Révisions PCEO1</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f3f4f8;color:#1f2330}
-header{position:sticky;top:0;z-index:10;background:#1f2a44;color:#fff;padding:12px 14px 10px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-h1{font-size:17px;margin:0 0 6px}
-.cd{font-size:13px;opacity:.95;margin-bottom:8px;line-height:1.4}
-.cd b{color:#ffd166}
-.bar{height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
-.bar div{height:100%;background:#4cd18a;width:0;transition:width .3s}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:40px}
+header{position:sticky;top:0;z-index:10;background:#0f172a;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+h1{font-size:17px;font-weight:700}
+.sub{font-size:12px;opacity:.8;margin-top:2px}
+.count{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cd{background:#1e293b;border-radius:10px;padding:6px 10px;font-size:12px;flex:1;min-width:120px}
+.cd b{display:block;font-size:18px}
+.bar{height:10px;background:#334155;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);width:0;transition:width .3s}
 .ptxt{font-size:12px;margin-top:4px;opacity:.9}
-.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-button{border:0;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;background:#ffd166;color:#1f2a44}
-button.sec{background:rgba(255,255,255,.15);color:#fff}
-.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #e3e5ec;position:sticky;top:0}
-.chip{flex:0 0 auto;border:1px solid #d5d8e2;background:#fff;color:#1f2330;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
-.chip.on{background:#1f2a44;color:#fff;border-color:#1f2a44}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}
-main{max-width:760px;margin:0 auto;padding:12px}
-.phase{margin:18px 4px 8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5b6275}
-.card{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:5px solid #c9cddb}
-.card.today{border-left-color:#ffb703;box-shadow:0 0 0 2px #ffb703}
-.card.past{opacity:.8}
-.card.off{background:#f7f7fa}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.dh h2{font-size:16px;margin:0;text-transform:capitalize}
-.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:#ffb703;color:#1f2a44}
-.dsum{font-size:12px;color:#6b7183}
-.ex{background:#ffe5e5;color:#a31515;border-radius:8px;padding:6px 9px;font-size:13px;margin-top:8px;font-weight:600}
-.ev{background:#eef0f6;color:#4a5064;border-radius:8px;padding:5px 9px;font-size:12px;margin-top:6px}
-.ev.cc{background:#fff3d6;color:#8a5a00;font-weight:600}
-.note{font-size:13px;color:#6b7183;margin-top:8px;font-style:italic}
+.btns{display:flex;gap:8px;margin-top:8px}
+.btns button{flex:1;border:0;border-radius:10px;padding:9px;font-size:14px;font-weight:600;background:#3b82f6;color:#fff}
+.btns button.alt{background:#475569}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;z-index:9}
+.chip{flex:none;border:1px solid #cbd5e1;border-radius:20px;padding:6px 11px;font-size:13px;background:#fff;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:#0f172a;color:#fff;border-color:#0f172a}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+main{padding:12px;max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);scroll-margin-top:230px}
+.card.today{outline:3px solid #3b82f6}
+.card.past{opacity:.85}
+.card.exam{border-left:6px solid #dc2626}
+.card.pause{background:#f0fdf4}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dh h2{font-size:16px;text-transform:capitalize}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:#e2e8f0;white-space:nowrap}
+.tag.t{background:#3b82f6;color:#fff}
+.note{font-size:13px;color:#475569;margin-top:6px;font-style:italic}
+.ev{margin-top:8px;background:#fef3c7;border-radius:8px;padding:6px 10px;font-size:13px}
+.ev.x{background:#fee2e2;font-weight:600}
 .slot{margin-top:10px}
-.slot h3{font-size:12px;margin:0 0 4px;color:#5b6275;text-transform:uppercase;letter-spacing:.03em}
-.task{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px dashed #eceef3}
+.slot h3{font-size:13px;color:#64748b;font-weight:600;margin-bottom:4px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:7px 4px;border-bottom:1px solid #f1f5f9}
 .task:last-child{border-bottom:0}
-.task input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px;accent-color:#27ae60}
-.task .dot{margin-top:5px}
-.tl{flex:1;font-size:14px;line-height:1.35}
-.tl small{display:block;color:#7a8093;font-size:11px}
-.dur{font-size:12px;font-weight:700;color:#1f2a44;background:#eef0f6;border-radius:6px;padding:2px 6px;white-space:nowrap}
-.task.done .tl{text-decoration:line-through;color:#9aa0b0}
-.task.rem .tl{font-size:13px}
-.moved{color:#d35400;font-weight:700}
-.legend{font-size:12px;color:#5b6275;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.5}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1f2a44;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.show{opacity:1}
-@media(max-width:480px){h1{font-size:15px}.tl{font-size:13px}main{padding:8px}.card{padding:10px 11px}}
+.task input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#16a34a}
+.task .tx{flex:1;font-size:14px;line-height:1.35}
+.task .tx small{display:block;color:#64748b;font-size:12px}
+.task .du{font-size:12px;font-weight:600;color:#334155;white-space:nowrap;margin-top:2px}
+.task.done .tx{text-decoration:line-through;color:#94a3b8}
+.task.rap .tx{font-size:13px}
+.rep{color:#b45309;font-weight:600}
+.hide{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
 <header>
-  <h1>🩺 Révisions PCEO1 — Partiels S1</h1>
-  <div class="cd" id="cd"></div>
-  <div class="bar"><div id="pb"></div></div>
-  <div class="ptxt" id="pt"></div>
+  <h1>📚 Révisions PCEO1 – Partiels S1</h1>
+  <div class="sub">Du lundi 7 décembre 2026 au mercredi 6 janvier 2027</div>
+  <div class="count">
+    <div class="cd">Prochaine épreuve<b id="cdNext">–</b><span id="cdName"></span></div>
+    <div class="cd">Partiels de janvier<b id="cdJan">–</b>lundi 4 janvier, 9h</div>
+  </div>
+  <div class="bar"><div id="pbar"></div></div>
+  <div class="ptxt" id="ptxt"></div>
   <div class="btns">
     <button id="goToday">📍 Aller à aujourd'hui</button>
-    <button class="sec" id="copy">📋 Copier mon bilan</button>
+    <button id="copy" class="alt">📋 Copier mon bilan</button>
   </div>
 </header>
 <div class="filters" id="filters"></div>
 <main id="main"></main>
 <div class="toast" id="toast"></div>
 
-<script type="bb1a8022a79e4c9fc6419d12-text/javascript">
-const STORE='pceo1_planning_v5';
-const UE={
-  BC:{n:'UE 1.1 Biologie cellulaire',c:'#e74c3c',x:'2026-12-17'},
-  BP:{n:'UE 1.4 Biophysique',c:'#f39c12',x:'2026-12-17'},
-  AP:{n:'UE 1.5 APG',c:'#8e44ad',x:'2026-12-17'},
-  MI:{n:'UE 1.7 Membre inférieur',c:'#27ae60',x:'2027-01-04'},
-  CA:{n:'UE 1.8 Cardio-respiratoire',c:'#e84393',x:'2027-01-04'},
-  CR:{n:'UE 1.10 Crâne',c:'#2980b9',x:'2027-01-04'},
-  BM:{n:'UE 1.4 Biomécanique',c:'#16a085',x:'2027-01-04'},
-  DI:{n:'UE 1.9 Digestif',c:'#d35400',x:'2027-01-06'},
-  MC:{n:'UE 4.1 Modèles et concepts',c:'#7f8c8d',x:'2027-01-06'},
-  GEN:{n:'Multi-matières',c:'#34495e',x:null}
+<script type="2537e48388b94be87e8ac596-text/javascript">
+// ---------- Matières ----------
+const S={
+  BC:{n:'UE 1.1 Biologie cellulaire',c:'#e11d48',x:'2026-12-17'},
+  BP:{n:'UE 1.4 Biophysique',c:'#eab308',x:'2026-12-17'},
+  APG:{n:'UE 1.5 APG',c:'#22c55e',x:'2026-12-17'},
+  MC:{n:'UE 4.1 Modèles et concepts ostéo',c:'#8b5cf6',x:'2027-01-06'},
+  BM:{n:'UE 1.4 Biomécanique',c:'#0ea5e9',x:'2027-01-04'},
+  MI:{n:'UE 1.7 Anat. membre inférieur',c:'#f97316',x:'2027-01-04'},
+  CR:{n:'UE 1.8 Anat. cardio-respiratoire',c:'#14b8a6',x:'2027-01-04'},
+  CRA:{n:'UE 1.10 Anat. du crâne',c:'#6366f1',x:'2027-01-04'},
+  DG:{n:'UE 1.9 Anat. système digestif',c:'#a16207',x:'2027-01-06'}
 };
-const N=(u,l,m)=>({u,l,m,k:'new'}), S=(u,l,m)=>({u,l,m,k:'seen'}), W=(u,l,m)=>({u,l,m,k:'work'});
-const BCn=i=>N('BC','Bio cel — Cours '+i+' (1ʳᵉ lecture)',180);
-const BCs=i=>S('BC','Bio cel — Cours '+i+' (à revoir)',120);
-const APs=i=>S('AP','APG — Cours '+i+' (à revoir)',100);
-const BPs=i=>S('BP','Biophysique — Cours '+i+' (relecture, lu 2×)',90);
-const MIs=i=>S('MI','Membre inf. — Cours '+i+' (à revoir)',60);
-const MIn=i=>N('MI','Membre inf. — Cours '+i+' (1ʳᵉ lecture)',120);
-const CRs=i=>S('CR','Crâne — Cours '+i+' (à revoir)',150);
-const CRn=i=>N('CR','Crâne — Cours '+i+' (1ʳᵉ lecture, difficile)',210);
-const CAs=i=>S('CA','Cardio-resp. — Cours '+i+' (à revoir)',45);
-const CAn=i=>N('CA','Cardio-resp. — Cours '+i+' (1ʳᵉ lecture)',90);
-const BMs=i=>S('BM','Biomécanique — Cours '+i+' (relecture, lu 2×)',60);
-const BMn=i=>N('BM','Biomécanique — Cours '+i+' (1ʳᵉ lecture)',150);
-const DIs=i=>S('DI','Digestif — Cours '+i+' (à revoir)',60);
+const PAGES={BC:116,BP:46,APG:50,MC:20,BM:30,MI:20,CR:15,CRA:60,DG:20};
 
+// L = lecture d'un cours (seen : 0 = jamais lu, 1 = lu 1 fois, 2 = lu 2 fois)
+function L(s,n,m,seen){const lab=seen===0?'1re lecture':'Relecture (déjà vu '+seen+' fois)';return {s,k:'lec',n,seen,m,l:'Cours '+n,d:lab+' · '+PAGES[s]+' p.'}}
+// T = autre tâche (annales, QCM, 2e tour, carnet…)
+function T(s,l,m,d){return {s,k:'task',l,m,d:d||''}}
+function E(l,x){return {l,x:!!x}}
+
+// ---------- Planning jour par jour ----------
+const M='Matin',A='Après-midi',SO='Soir';
 const DAYS=[
-{d:'2026-12-07',ph:'Phase 1 — Partiels du 17 décembre',ev:['14h–18h · UE 5.5 Pratique membre inférieur'],s:{e:[APs(1),BPs(1)]}},
-{d:'2026-12-08',ev:['9h–13h · UE 1.9 A&P syst. digestif/endocrinien','14h–18h · UE 1.3 Histologie-Embryologie'],s:{e:[BPs(2),APs(2)]}},
-{d:'2026-12-09',ev:['14h–18h · UE 1.8 Anat. & physio cardio-resp.'],s:{m:[BCn(4)],e:[S('MC','Modèles et concepts — relecture pour le CC',60),BCs(1)]}},
-{d:'2026-12-10',ev:['14h–18h · UE 4.1 Modèles et concepts ostéo'],cc:['14h · CC UE 4.1 Modèles et concepts (pendant le cours)'],s:{m:[W('MC','Rappel à blanc express avant le CC',20),N('BC','Bio cel — Cours 5 (1ʳᵉ lecture)',160)],e:[APs(3),BCs(2)]}},
-{d:'2026-12-11',note:'Pas de cours : grosse journée',s:{m:[BCn(6)],a:[APs(4),BCs(3)],e:[APs(5),W('BC','QCM rapides Bio cel cours 1-3 + carnet d\'erreurs',45)]}},
-{d:'2026-12-12',note:'✅ Fin de la 1ʳᵉ lecture du bloc du 17',s:{m:[BCn(7)],a:[W('BC','Annales / QCM Bio cel cours 1-4 + carnet d\'erreurs',120),W('BP','Annales Biophysique',60)]}},
-{d:'2026-12-13',s:{m:[W('BC','Annales Bio cel cours 5-7',150)],a:[W('AP','2ᵉ tour APG cours 1-3',120),W('AP','QCM APG',45)],e:[W('GEN','Relecture du carnet d\'erreurs',30)]}},
-{d:'2026-12-14',ev:['14h–18h · UE 1.9 A&P syst. digestif/endocrinien'],s:{m:[W('BC','2ᵉ tour Bio cel cours 1-3',180)],e:[W('AP','Annales APG + 2ᵉ tour cours 4-5',90)]}},
-{d:'2026-12-15',ev:['9h–13h · UE 5.1 Anatomie palpatoire','14h–18h · UE 1.6 Anat. & physio syst. nerveux'],s:{e:[W('BC','2ᵉ tour Bio cel cours 4-5',120),W('AP','Carnet d\'erreurs APG',30)]}},
-{d:'2026-12-16',note:'Pas de cours : veille d\'épreuves',s:{m:[W('GEN','Annale blanche chronométrée : APG 9h–9h45, Bio cel 10h–11h, Biophysique 11h15–12h',180)],a:[W('GEN','Correction + carnet d\'erreurs',60),W('BC','2ᵉ tour Bio cel cours 6-7',120),W('BP','2ᵉ tour Biophysique',45)],e:[W('GEN','Relecture légère : fiches + carnet d\'erreurs, coucher tôt',45)]}},
-{d:'2026-12-17',ex:['9h00 · UE 1.5 APG','10h00 · UE 1.1 Biologie cellulaire','11h15 · UE 1.4 Biophysique'],note:'Après-midi et soirée : repos 🎉 Début des vacances',noR:true,s:{}},
-{d:'2026-12-18',ph:'Phase 2 — Partiels des 4 et 6 janvier',s:{m:[CRn(4)],a:[MIs(1),MIs(2),MIs(3)],e:[BMs(1),CAs(1),CAs(2)]}},
-{d:'2026-12-19',s:{m:[CRn(5)],a:[MIs(4),MIs(5),MIs(6)],e:[CAs(3),CAs(4),DIs(1)]}},
-{d:'2026-12-20',s:{m:[CRn(6)],a:[MIs(7),MIs(8),MIs(9)],e:[BMs(2),DIs(2)]}},
-{d:'2026-12-21',s:{m:[BMn(3)],a:[MIs(10),MIs(11),MIs(12)],e:[CAn(5),MIn(18)]}},
-{d:'2026-12-22',s:{m:[BMn(4)],a:[MIs(13),MIs(14),MIs(15)],e:[CRs(1)]}},
-{d:'2026-12-23',note:'✅ Fin de la 1ʳᵉ lecture du bloc de janvier',s:{m:[CRs(2)],a:[MIn(16),MIn(17)],e:[CRs(3)]}},
-{d:'2026-12-24',note:'Soirée libre 🎄',noR:true,s:{m:[W('MI','Annales Membre inf. cours 1-9',150)],a:[W('CR','2ᵉ tour Crâne cours 4-6',180)]}},
-{d:'2026-12-25',off:'Noël : pause totale 🎁'},
-{d:'2026-12-26',s:{m:[W('CR','Annales Crâne',150)],a:[W('MI','2ᵉ tour Membre inf. cours 1-9',180)],e:[W('GEN','Carnet d\'erreurs',30)]}},
-{d:'2026-12-27',s:{m:[W('BM','2ᵉ tour Biomécanique + exercices',150)],a:[W('CA','2ᵉ tour Cardio-resp. + QCM',150)]}},
-{d:'2026-12-28',s:{m:[W('CR','2ᵉ tour Crâne cours 1-3',180)],a:[W('MI','2ᵉ tour Membre inf. cours 10-18',180)],e:[W('GEN','Carnet d\'erreurs',30)]}},
-{d:'2026-12-29',note:'Annale blanche aux horaires réels du 4 janvier',s:{m:[W('GEN','Annale blanche : Cardio 9h, Crâne 10h15, Biomécanique 11h30',195)],a:[W('MI','Annale blanche Membre inf. 14h–16h',120),W('GEN','Correction + carnet d\'erreurs',60)]}},
-{d:'2026-12-30',s:{m:[W('CR','Points faibles Crâne',150)],a:[W('DI','2ᵉ tour Digestif + QCM',90),W('MC','Modèles et concepts : fiche + rappel',45),W('BM','Annales Biomécanique',60)]}},
-{d:'2026-12-31',note:'Soirée libre 🥂',noR:true,s:{m:[W('CA','Annales Cardio-resp.',90),W('BM','Exercices Biomécanique',60)],a:[W('GEN','Carnet d\'erreurs complet',90)]}},
-{d:'2027-01-01',off:'Jour de l\'an : pause totale'},
-{d:'2027-01-02',s:{m:[W('CR','3ᵉ tour Crâne (schémas, foramens, rapports)',180)],a:[W('MI','3ᵉ tour Membre inf. (insertions, innervations)',180)],e:[W('GEN','Carnet d\'erreurs',30)]}},
-{d:'2027-01-03',note:'Veille d\'épreuves : soirée repos, coucher tôt',noR:true,s:{m:[W('GEN','Mini-annale mixte + correction',120)],a:[W('GEN','Relecture légère : Cardio, Crâne, Biomécanique, Membre inf.',120)]}},
-{d:'2027-01-04',ex:['9h00 · UE 1.8 Cardio-respiratoire','10h15 · UE 1.10 Crâne','11h30 · UE 1.4 Biomécanique','14h00 · UE 1.7 Membre inférieur'],noR:true,s:{e:[W('DI','Relecture légère Digestif',30),W('MC','Relecture légère Modèles et concepts',20)]}},
-{d:'2027-01-05',noR:true,s:{m:[W('DI','2ᵉ tour Digestif + annales',150)],a:[W('MC','Modèles et concepts : rappel à blanc + annales',90),W('GEN','Carnet d\'erreurs Digestif / 4.1',30)],e:[W('GEN','Relecture légère, coucher tôt',45)]}},
-{d:'2027-01-06',ex:['9h00 · UE 1.9 Digestif','10h00 · UE 4.1 Modèles et concepts'],note:'Fin des partiels 🎓',noR:true,s:{}}
+ {d:'2026-12-07',ev:[E('Cours UE 5.5Pratique membre inférieur 14h–18h')],rap:true,sl:[
+   [M,'10h–13h',[L('BC',4,180,0)]],
+   [SO,'19h30–22h30',[L('APG',1,90,1),L('BP',1,60,2)]]]},
+ {d:'2026-12-08',ev:[E('Cours UE 1.9 9h–13h'),E('Cours UE 1.3 Histo-embryo 14h–18h')],rap:true,sl:[
+   [SO,'19h30–22h30',[L('BC',1,120,1),L('BP',2,60,2)]]]},
+ {d:'2026-12-09',ev:[E('Cours UE 1.8 14h–18h')],rap:true,sl:[
+   [M,'10h–13h',[L('BC',5,180,0)]],
+   [SO,'19h30–22h30',[L('MC',1,45,2),T('MC','Fiche + QCM pour le CC de demain',30),L('APG',2,90,1)]]]},
+ {d:'2026-12-10',ev:[E('Cours UE 4.1 14h–18h'),E('CC UE 4.1 Modèles et concepts – 14h',1)],rap:true,sl:[
+   [M,'10h–13h',[T('MC','Rappel à blanc express avant le CC',15),L('BC',2,120,1),T('BC','QCM cours 1, 2, 4, 5',45)]],
+   [SO,'19h30–22h30',[L('APG',3,90,1),T('BP','QCM / exercices cours 1 et 2',60)]]]},
+ {d:'2026-12-11',ev:[E('Pas de cours')],rap:true,sl:[
+   [M,'9h–13h',[L('BC',6,180,0),T('BC','QCM cours 6',30)]],
+   [A,'14h–18h',[L('APG',4,90,1),L('BC',3,120,1)]],
+   [SO,'20h–22h',[T('BP','Annale Biophysique',60),T('ALL','Carnet d\'erreurs : mise à jour',20)]]]},
+ {d:'2026-12-12',ev:[E('Week-end')],rap:true,note:'🎯 Fin de la 1re lecture du bloc du 17 décembre.',sl:[
+   [M,'9h–13h',[L('BC',7,180,0),T('BC','QCM cours 7',30)]],
+   [A,'14h–18h',[L('APG',5,90,1),T('APG','Annales APG',90)]],
+   [SO,'20h–22h',[T('BC','Annales Bio cel (cours 1 à 4)',90)]]]},
+ {d:'2026-12-13',ev:[E('Week-end')],rap:true,sl:[
+   [M,'9h–13h',[T('BC','Annales Bio cel (cours 5 à 7)',90),T('BC','2e tour cours 4 et 5',120)]],
+   [A,'14h–18h',[T('APG','2e tour cours 1 à 3',120),T('BP','Annale Biophysique n°2',60)]],
+   [SO,'20h–22h',[T('BC','2e tour cours 6 et 7',90)]]]},
+ {d:'2026-12-14',ev:[E('Cours UE 1.9 14h–18h')],rap:true,sl:[
+   [M,'10h–13h',[T('BC','2e tour cours 1 à 3',120),T('BP','Annale Biophysique n°3',60)]],
+   [SO,'19h30–22h30',[T('APG','2e tour cours 4 et 5',90),T('ALL','Carnet d\'erreurs Bio cel',30)]]]},
+ {d:'2026-12-15',ev:[E('Palpation UE 5.1 9h–13h'),E('Cours UE 1.6 14h–18h')],rap:true,sl:[
+   [SO,'19h30–22h30',[T('BC','2e tour express cours 4 et 5',90),T('APG','Carnet d\'erreurs APG',45)]]]},
+ {d:'2026-12-16',ev:[E('Pas de cours')],rap:true,note:'Veille d\'épreuve : soirée légère, coucher tôt.',sl:[
+   [M,'9h–12h',[T('ALL','Annale blanche chronométrée : APG 9h (45 min), Bio cel 10h (1 h), Biophysique 11h15 (45 min)',180)]],
+   [A,'14h–18h',[T('ALL','Correction de l\'annale blanche + carnet d\'erreurs',90),T('BC','2e tour ciblé sur les points faibles',90)]],
+   [SO,'20h–21h30',[T('ALL','Relecture légère : fiches APG, Bio cel, Biophysique',60)]]]},
+ {d:'2026-12-17',exam:true,ev:[E('PARTIELS : 9h APG · 10h Bio cel · 11h15 Biophysique',1),E('🎄 Début des vacances')],rap:true,note:'Après-midi : repos.',sl:[
+   [SO,'19h–20h30',[L('MI',1,45,1),L('MI',2,45,1)]]]},
+ {d:'2026-12-18',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',4,240,0)]],
+   [A,'14h30–18h',[L('BM',3,150,0),L('MI',3,45,1)]],
+   [SO,'19h–20h',[L('CR',1,45,1)]]]},
+ {d:'2026-12-19',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',5,240,0)]],
+   [A,'14h30–18h',[L('MI',16,120,0),L('MI',4,45,1),L('MI',5,45,1)]],
+   [SO,'19h–20h',[L('CR',2,45,1)]]]},
+ {d:'2026-12-20',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',6,240,0)]],
+   [A,'14h30–18h',[L('BM',4,150,0),L('MI',6,45,1)]],
+   [SO,'19h–20h',[L('CR',3,45,1)]]]},
+ {d:'2026-12-21',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',1,180,1),L('DG',1,60,1)]],
+   [A,'14h30–18h',[L('MI',17,120,0),L('MI',7,45,1),L('MI',8,45,1)]],
+   [SO,'19h–20h',[L('CR',4,45,1)]]]},
+ {d:'2026-12-22',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',2,180,1),L('DG',2,60,1)]],
+   [A,'14h30–18h',[L('MI',18,120,0),L('CR',5,90,0)]],
+   [SO,'19h–20h',[L('MI',9,45,1)]]]},
+ {d:'2026-12-23',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[L('CRA',3,180,1),L('BM',1,60,2)]],
+   [A,'14h30–18h',[L('MI',10,45,1),L('MI',11,45,1),L('MI',12,45,1),L('MI',13,45,1)]],
+   [SO,'19h–20h',[L('BM',2,60,2)]]]},
+ {d:'2026-12-24',ev:[E('🎄 Réveillon : soirée libre')],rap:false,note:'🎯 Fin de la 1re lecture du bloc de janvier (midi).',sl:[
+   [M,'9h–13h',[L('MI',14,45,1),L('MI',15,45,1),T('MI','QCM membre inférieur',60)]]]},
+ {d:'2026-12-25',pause:true,ev:[E('🎁 Noël : pause totale')],rap:false,sl:[]},
+ {d:'2026-12-26',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[T('CRA','Annales crâne',120),T('CRA','2e tour cours 4',90)]],
+   [A,'14h30–18h',[T('MI','2e tour cours 16 à 18',120),T('MI','Annales membre inférieur',60)]],
+   [SO,'19h–20h',[T('ALL','Carnet d\'erreurs',45)]]]},
+ {d:'2026-12-27',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[T('CRA','2e tour cours 5 et 6',180)]],
+   [A,'14h30–18h',[T('BM','2e tour cours 3 et 4',90),T('BM','Annales Biomécanique',90)]],
+   [SO,'19h–20h',[T('CR','QCM cardio-respiratoire',45)]]]},
+ {d:'2026-12-28',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[T('CRA','2e tour cours 1 à 3',180)]],
+   [A,'14h30–18h',[T('MI','2e tour cours 1 à 8',180)]],
+   [SO,'19h–20h',[T('CR','2e tour cours 1 à 5',60)]]]},
+ {d:'2026-12-29',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–12h15',[T('ALL','Annale blanche aux horaires du 4 janv. : Cardio-resp 9h (1 h), Crâne 10h15 (1 h), Biomécanique 11h30 (45 min)',195)]],
+   [A,'14h–16h',[T('MI','Annale blanche Membre inférieur (2 h)',120)]],
+   [SO,'18h–19h30',[T('ALL','Correction + carnet d\'erreurs',90)]]]},
+ {d:'2026-12-30',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[T('CRA','Points faibles crâne + QCM',150),T('CR','Annales cardio-respiratoire',60)]],
+   [A,'14h30–18h',[T('MI','2e tour cours 9 à 15',150),T('MI','Annales membre inférieur',60)]],
+   [SO,'19h–20h',[T('ALL','Carnet d\'erreurs',45)]]]},
+ {d:'2026-12-31',ev:[E('🎆 Réveillon : soirée libre')],rap:false,sl:[
+   [M,'9h–13h',[T('BM','2e tour cours 1 et 2 + annales',120),T('DG','2e tour cours 1 et 2',90)]],
+   [A,'14h30–17h',[T('CRA','QCM crâne',90),T('MC','Relecture rapide',45)]]]},
+ {d:'2027-01-01',pause:true,ev:[E('🥂 Jour de l\'An : pause totale')],rap:false,sl:[]},
+ {d:'2027-01-02',ev:[E('Vacances')],rap:true,sl:[
+   [M,'9h–13h',[T('CRA','Annales mixtes crâne',120),T('MI','Annales mixtes membre inférieur',120)]],
+   [A,'14h30–18h',[T('BM','Exercices Biomécanique',90),T('CR','2e tour express',90)]],
+   [SO,'19h–20h',[T('ALL','Carnet d\'erreurs',45)]]]},
+ {d:'2027-01-03',ev:[E('Vacances')],rap:true,note:'Veille d\'épreuve : soirée légère, coucher tôt.',sl:[
+   [M,'9h–13h',[T('ALL','Points faibles (carnet d\'erreurs) : Crâne + Membre inférieur',210)]],
+   [A,'14h30–17h30',[T('ALL','Relecture légère : fiches Cardio-resp, Crâne, Biomécanique, Membre inf.',150)]],
+   [SO,'19h–20h',[T('ALL','Relecture très légère, puis repos',45)]]]},
+ {d:'2027-01-04',exam:true,ev:[E('PARTIELS : 9h Cardio-resp · 10h15 Crâne · 11h30 Biomécanique · 14h Membre inférieur',1)],rap:true,note:'Soirée : repos.',sl:[]},
+ {d:'2027-01-05',ev:[E('Pas d\'épreuve')],rap:true,note:'Veille d\'épreuve : soirée légère.',sl:[
+   [M,'9h30–12h30',[T('DG','2e tour cours 1 et 2',90),T('DG','Annales digestif',60)]],
+   [A,'14h–17h',[T('MC','2e tour + annales Modèles et concepts',90),T('ALL','Carnet d\'erreurs Digestif + 4.1',45)]],
+   [SO,'19h–20h',[T('ALL','Relecture légère Digestif + Modèles et concepts',45)]]]},
+ {d:'2027-01-06',exam:true,ev:[E('PARTIELS : 9h Digestif · 10h Modèles et concepts',1),E('🎉 Fin des partiels')],rap:false,sl:[]}
 ];
-const EXAMS=[{t:'2026-12-17T09:00',n:'APG / Bio cel / Biophysique'},{t:'2027-01-04T09:00',n:'Cardio / Crâne / Bioméca / Membre inf.'},{t:'2027-01-06T09:00',n:'Digestif / Modèles et concepts'}];
-const SLOTS={m:'Matin (10h–13h)',a:'Début d\'après-midi',e:'Soir'};
-const MAXR=6;
 
-function addDays(s,n){const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)}
-function diff(a,b){const p=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)}
-function todayStr(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
-function fmt(m){if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+'h'+(r?String(r).padStart(2,'0'):'')}
-function dlabel(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+// ---------- Outils dates ----------
+function dt(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function add(s,n){const d=dt(s);d.setDate(d.getDate()+n);return key(d)}
+function diff(a,b){return Math.round((dt(b)-dt(a))/86400000)}
+function fmt(m){if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'')}
+const TODAY=key(new Date());
+const STORE='rev-pceo1-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(STORE))||{}}catch(e){done={}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(done))}catch(e){}}
 
-let state={};try{state=JSON.parse(localStorage.getItem(STORE))||{}}catch(e){}
-state.done=state.done||{};state.filter=state.filter||[];
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+// ---------- IDs des tâches ----------
+DAYS.forEach(day=>day.sl.forEach(sl=>sl[2].forEach(t=>{t.id=day.d+'|'+t.s+'|'+t.l+'|'+(t.k==='task'?t.l:t.d.split(' ·')[0])})));
 
-const DAYMAP={};DAYS.forEach(d=>DAYMAP[d.d]=d);
-const FIRST=DAYS[0].d,LAST=DAYS[DAYS.length-1].d;
-const TASKS=[];
-DAYS.forEach(day=>{['m','a','e'].forEach(sl=>{(day.s&&day.s[sl]||[]).forEach((t,i)=>{TASKS.push({...t,id:day.d+'|'+sl+'|'+i,date:day.d,slot:sl})})})});
-
-function eveOK(d){const day=DAYMAP[d];return day&&!day.off&&!day.noR}
-function findEve(start,limit,counts){for(let d=start;d<=LAST;d=addDays(d,1)){if(limit&&d>=limit)return null;if(eveOK(d)&&(counts[d]||0)<MAXR){counts[d]=(counts[d]||0)+1;return d}}return null}
-
-// Rappels à blanc planifiés
-const baseCounts={};const REMS=[];
-TASKS.filter(t=>t.k==='new'||t.k==='seen').forEach(t=>{
-  const offs=t.k==='new'?[1,4,10]:[3,10];
-  offs.forEach(o=>{const d=findEve(addDays(t.date,o),UE[t.u].x,baseCounts);
-    if(d)REMS.push({id:'R|'+t.id+'|'+o,u:t.u,l:'Rappel à blanc J+'+o+' — '+t.l.replace(/ \(.*\)$/,''),m:10,date:d,slot:'r',orig:d})});
-});
-
-function effectiveRems(){
-  const today=todayStr();const counts={};const out=[];const late=[];
-  REMS.forEach(r=>{const done=state.done[r.id];
-    if(!done&&diff(r.date,today)>=3)late.push(r);else{out.push({...r});counts[r.date]=(counts[r.date]||0)+1}});
-  late.forEach(r=>{const start=today<FIRST?FIRST:today;const d=findEve(start,UE[r.u].x,counts);
-    out.push(d?{...r,date:d,moved:true}:{...r,expired:true})});
-  return out;
+// ---------- Rappels à blanc ----------
+const CAP=6;const dayIdx={};DAYS.forEach((d,i)=>dayIdx[d.d]=i);
+function canHost(dk,s,load){const i=dayIdx[dk];if(i===undefined)return false;const day=DAYS[i];return day.rap&&!day.pause&&dk<S[s].x&&(load[dk]||0)<CAP}
+function findSlot(from,s,load){let k=from;for(let i=0;i<40;i++){if(k>=S[s].x)return null;if(canHost(k,s,load))return k;k=add(k,1)}return null}
+function buildRappels(){
+  const load={},list=[];
+  DAYS.forEach(day=>day.sl.forEach(sl=>sl[2].forEach(t=>{
+    if(t.k!=='lec')return;
+    const offs=t.seen===0?[1,4,10]:[3,10];
+    offs.forEach(o=>{list.push({s:t.s,n:t.n,o,base:day.d,plan:add(day.d,o),id:'R|'+t.s+'|'+t.n+'|J+'+o})});
+  })));
+  list.sort((a,b)=>a.plan<b.plan?-1:1);
+  const late=[];
+  list.forEach(r=>{
+    if(done[r.id]){r.at=findSlot(r.plan,r.s,load)||r.plan;load[r.at]=(load[r.at]||0)+1;return}
+    const p=findSlot(r.plan,r.s,load);
+    if(!p){r.at=null;return}
+    if(diff(p,TODAY)>=3){late.push(r);return}
+    r.at=p;load[p]=(load[p]||0)+1;
+  });
+  late.forEach(r=>{const p=findSlot(TODAY,r.s,load);r.at=p;r.moved=true;if(p)load[p]=(load[p]||0)+1});
+  return list.filter(r=>r.at);
 }
 
-function visible(u){return !state.filter.length||state.filter.includes(u)}
-
-function taskHTML(t){
-  const done=!!state.done[t.id];
-  return `<label class="task ${done?'done':''} ${t.slot==='r'?'rem':''}" data-u="${t.u}">
-    <input type="checkbox" data-id="${t.id}" ${done?'checked':''}>
-    <span class="dot" style="background:${UE[t.u].c}"></span>
-    <span class="tl">${t.l}<small>${UE[t.u].n}${t.moved?` · <span class="moved">↪ reporté (prévu le ${dlabel(t.orig)})</span>`:''}</small></span>
-    <span class="dur">${fmt(t.m)}</span></label>`;
+// ---------- Filtres ----------
+let filter='ALL';
+function renderFilters(){
+  const f=document.getElementById('filters');
+  let h='<button class="chip'+(filter==='ALL'?' on':'')+'" data-f="ALL">Toutes</button>';
+  Object.keys(S).forEach(k=>{h+='<button class="chip'+(filter===k?' on':'')+'" data-f="'+k+'"><span class="dot" style="background:'+S[k].c+'"></span>'+S[k].n.replace(/^UE [\d.]+ /,'')+'</button>'});
+  f.innerHTML=h;
+  f.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
 }
 
+// ---------- Affichage ----------
+let RAPS=[];
+function taskHTML(t,isRap){
+  const s=t.s==='ALL'?null:S[t.s];
+  const color=s?s.c:'#64748b';
+  const name=s?s.n:'Toutes matières';
+  const ok=!!done[t.id];
+  const vis=filter==='ALL'||t.s===filter||(t.s==='ALL'&&false);
+  let main,sub,du;
+  if(isRap){main='🧠 Rappel à blanc – '+name.replace(/^UE [\d.]+ /,'')+', cours '+t.n;sub='J+'+t.o+' (cours lu le '+dt(t.base).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+')'+(t.moved?' · <span class="rep">reporté (non coché depuis 3 jours)</span>':'');du='5–10 min'}
+  else{main=t.l;sub=name+(t.d?' · '+t.d:'');du=fmt(t.m)}
+  return '<label class="task'+(isRap?' rap':'')+(ok?' done':'')+(vis?'':' hide')+'"><input type="checkbox" data-id="'+t.id+'"'+(ok?' checked':'')+'><span class="dot" style="background:'+color+';margin-top:6px"></span><span class="tx">'+main+'<small>'+sub+'</small></span><span class="du">'+du+'</span></label>';
+}
 function render(){
-  const today=todayStr();const rems=effectiveRems();
-  const all=[...TASKS,...rems.filter(r=>!r.expired)];
-  const vis=all.filter(t=>visible(t.u));
-  const nd=vis.filter(t=>state.done[t.id]).length;
-  const pct=vis.length?Math.round(nd*100/vis.length):0;
-  document.getElementById('pb').style.width=pct+'%';
-  document.getElementById('pt').textContent=`${nd} / ${vis.length} tâches et rappels cochés (${pct} %)`+(state.filter.length?' · filtre actif':'');
-  let h='<div class="legend">⏱️ Durées estimées d\'après le nombre de pages. 🧠 Rappels à blanc : ferme le cours et récite tout de mémoire (5-10 min). Un rappel non coché depuis 3 jours passe automatiquement au prochain soir libre. Tes coches restent sur cet appareil.</div>';
+  RAPS=buildRappels();
+  renderFilters();
+  const byDay={};RAPS.forEach(r=>(byDay[r.at]=byDay[r.at]||[]).push(r));
+  let h='';
   DAYS.forEach(day=>{
-    const tasks=TASKS.filter(t=>t.date===day.d&&visible(t.u));
-    const dr=rems.filter(r=>r.date===day.d&&!r.expired&&visible(r.u));
-    const hasAny=tasks.length||dr.length;
-    if(day.ph)h+=`<div class="phase">${day.ph}</div>`;
-    if(state.filter.length&&!hasAny&&!day.ex)return;
-    const cls=['card'];if(day.d===today)cls.push('today');if(day.d<today)cls.push('past');if(day.off)cls.push('off');
-    const tot=[...tasks,...dr].reduce((s,t)=>s+t.m,0);
-    h+=`<section class="${cls.join(' ')}" id="d${day.d}"><div class="dh"><h2>${dlabel(day.d)}</h2>${day.d===today?'<span class="badge">Aujourd\'hui</span>':(tot?`<span class="dsum">${fmt(tot)}</span>`:'')}</div>`;
-    (day.ex||[]).forEach(e=>h+=`<div class="ex">📝 Partiel · ${e}</div>`);
-    (day.cc||[]).forEach(e=>h+=`<div class="ev cc">✏️ ${e}</div>`);
-    (day.ev||[]).forEach(e=>h+=`<div class="ev">🏫 ${e}</div>`);
-    if(day.off)h+=`<div class="note">${day.off}</div>`;
-    if(day.note)h+=`<div class="note">${day.note}</div>`;
-    ['m','a','e'].forEach(sl=>{const ts=tasks.filter(t=>t.slot===sl);
-      if(ts.length)h+=`<div class="slot"><h3>${SLOTS[sl]}</h3>${ts.map(taskHTML).join('')}</div>`});
-    if(dr.length)h+=`<div class="slot"><h3>🧠 Rappels à blanc (soir)</h3>${dr.map(taskHTML).join('')}</div>`;
+    const D=dt(day.d);
+    const title=D.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    const cls=['card'];if(day.d===TODAY)cls.push('today');if(day.d<TODAY)cls.push('past');if(day.exam)cls.push('exam');if(day.pause)cls.push('pause');
+    let tot=0;day.sl.forEach(sl=>sl[2].forEach(t=>tot+=t.m));
+    h+='<section class="'+cls.join(' ')+'" id="d'+day.d+'"><div class="dh"><h2>'+title+'</h2><span class="tag'+(day.d===TODAY?' t':'')+'">'+(day.d===TODAY?'Aujourd\'hui':(tot?fmt(tot)+' de travail':''))+'</span></div>';
+    day.ev.forEach(e=>h+='<div class="ev'+(e.x?' x':'')+'">📌 '+e.l+'</div>');
+    if(day.note)h+='<div class="note">'+day.note+'</div>';
+    day.sl.forEach(sl=>{
+      const items=sl[2].map(t=>taskHTML(t,false)).join('');
+      h+='<div class="slot"><h3>'+sl[0]+' · '+sl[1]+'</h3>'+items+'</div>';
+    });
+    const rs=byDay[day.d]||[];
+    if(rs.length){h+='<div class="slot"><h3>Soir · Rappels à blanc (cours fermé, de mémoire)</h3>'+rs.map(r=>taskHTML(r,true)).join('')+'</div>'}
     h+='</section>';
   });
   document.getElementById('main').innerHTML=h;
+  document.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{if(c.checked)done[c.dataset.id]=Date.now();else delete done[c.dataset.id];save();const y=window.scrollY;render();window.scrollTo(0,y)});
+  progress();
 }
-
-function renderFilters(){
-  let h=`<button class="chip ${state.filter.length?'':'on'}" data-f="ALL">Toutes</button>`;
-  Object.keys(UE).forEach(k=>h+=`<button class="chip ${state.filter.includes(k)?'on':''}" data-f="${k}"><span class="dot" style="background:${UE[k].c}"></span>${UE[k].n.replace(/^UE /,'')}</button>`);
-  document.getElementById('filters').innerHTML=h;
+function allTasks(){const a=[];DAYS.forEach(d=>d.sl.forEach(sl=>sl[2].forEach(t=>a.push(t))));return a.concat(RAPS)}
+function progress(){
+  const a=allTasks().filter(t=>filter==='ALL'||t.s===filter);
+  const n=a.filter(t=>done[t.id]).length;
+  const p=a.length?Math.round(n/a.length*100):0;
+  document.getElementById('pbar').style.width=p+'%';
+  document.getElementById('ptxt').textContent=n+' / '+a.length+' tâches cochées ('+p+' %)'+(filter==='ALL'?'':' · '+S[filter].n);
 }
-
 function countdown(){
-  const now=new Date();const next=EXAMS.find(e=>new Date(e.t)>now);
-  const el=document.getElementById('cd');
-  if(!next){el.innerHTML='🎓 Partiels terminés, bravo !';return}
-  const ms=new Date(next.t)-now;const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
-  const last=new Date(EXAMS[EXAMS.length-1].t);const dl=Math.ceil((last-now)/864e5);
-  el.innerHTML=`⏳ Prochaines épreuves dans <b>${d} j ${hh} h</b> : ${next.n} (${new Date(next.t).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})})<br>Fin des partiels dans <b>${dl} j</b>`;
+  const ex=[['2026-12-17T09:00','APG · Bio cel · Biophysique (17 déc.)'],['2027-01-04T09:00','Cardio · Crâne · Biomécanique · Membre inf. (4 janv.)'],['2027-01-06T09:00','Digestif · Modèles et concepts (6 janv.)']];
+  const now=new Date();
+  const nx=ex.find(e=>new Date(e[0])>now);
+  const f=ms=>{const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);return d+' j '+h+' h'};
+  if(nx){document.getElementById('cdNext').textContent=f(new Date(nx[0])-now);document.getElementById('cdName').textContent=nx[1]}
+  else{document.getElementById('cdNext').textContent='Terminé 🎉';document.getElementById('cdName').textContent=''}
+  const j=new Date('2027-01-04T09:00')-now;document.getElementById('cdJan').textContent=j>0?f(j):'Terminé';
 }
+function goToday(){
+  let k=DAYS.find(d=>d.d>=TODAY);k=k?k.d:DAYS[DAYS.length-1].d;
+  const el=document.getElementById('d'+k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function bilan(){
+  let out='BILAN RÉVISIONS – '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'\n';
+  const a=allTasks();out+='Progression : '+a.filter(t=>done[t.id]).length+' / '+a.length+'\n';
+  DAYS.filter(d=>d.d<=TODAY).forEach(day=>{
+    const items=[];
+    day.sl.forEach(sl=>sl[2].forEach(t=>items.push((done[t.id]?'✅ ':'❌ ')+(t.s==='ALL'?'Toutes':S[t.s].n)+' – '+t.l+(t.k==='lec'?' ('+t.d.split(' ·')[0]+')':'')+' – '+fmt(t.m))));
+    RAPS.filter(r=>r.at===day.d).forEach(r=>items.push((done[r.id]?'✅ ':'❌ ')+'Rappel '+S[r.s].n+' cours '+r.n+' J+'+r.o));
+    if(items.length)out+='\n'+dt(day.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'})+'\n'+items.join('\n')+'\n';
+  });
+  const cp=()=>toast('Bilan copié : colle-le dans le chat');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out).then(cp).catch(()=>fallback(out))}else fallback(out);
+}
+function fallback(txt){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Bilan copié : colle-le dans le chat')}catch(e){alert(txt)}ta.remove()}
 
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-
-document.getElementById('main').addEventListener('change',e=>{
-  if(e.target.matches('input[type=checkbox]')){const id=e.target.dataset.id;
-    if(e.target.checked)state.done[id]=todayStr();else delete state.done[id];save();render()}
-});
-document.getElementById('filters').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;
-  if(f==='ALL')state.filter=[];else state.filter=state.filter.includes(f)?state.filter.filter(x=>x!==f):[...state.filter,f];
-  save();renderFilters();render();
-});
-document.getElementById('goToday').addEventListener('click',()=>{
-  const t=todayStr();let target=DAYS.find(d=>d.d>=t);if(!target)target=DAYS[DAYS.length-1];
-  const el=document.getElementById('d'+target.d)||document.querySelector('.card');
-  if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-170,behavior:'smooth'});
-});
-document.getElementById('copy').addEventListener('click',()=>{
-  const today=todayStr();const rems=effectiveRems().filter(r=>!r.expired);
-  let txt=`BILAN RÉVISIONS — ${dlabel(today)}\n\n✅ FAIT :\n`;
-  const done=[...TASKS,...rems].filter(t=>state.done[t.id]);
-  txt+=done.length?done.map(t=>`- ${t.l} (${dlabel(t.date)})`).join('\n'):'- rien de coché';
-  const miss=TASKS.filter(t=>t.date<today&&!state.done[t.id]);
-  txt+=`\n\n❌ PRÉVU MAIS NON COCHÉ :\n`+(miss.length?miss.map(t=>`- ${t.l} (${dlabel(t.date)})`).join('\n'):'- rien');
-  const late=rems.filter(r=>r.moved&&!state.done[r.id]);
-  if(late.length)txt+=`\n\n↪ RAPPELS REPORTÉS : ${late.length}`;
-  txt+='\n\nNouvelles contraintes / remarques : ';
-  const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Bilan copié ✔')}catch(e){alert(txt)}ta.remove()};
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Bilan copié ✔ Colle-le dans le chat'),fallback);else fallback();
-});
-
-renderFilters();render();countdown();setInterval(countdown,60000);
-</script>
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="bb1a8022a79e4c9fc6419d12-|49" defer></script></body>
-</html>
+document.getE
