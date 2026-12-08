@@ -20,7 +20,7 @@ header h1{margin:0;font-size:20px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btns button{border:0;background:#fff;color:#3b5bcc;font-weight:600;font-size:15px;padding:9px 13px;border-radius:10px}
 #chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #dde}
-.chip{flex:none;border:1px solid #ccd;background:#fff;border-radius:20px;padding:6px 11px;font-size:13px;display:flex;align-items:center;gap:6px}
+.chip{flex:none;border:1px solid #ccd;background:#fff;color:#1d2433;border-radius:20px;padding:6px 11px;font-size:13px;display:flex;align-items:center;gap:6px}
 .chip.on{background:#1d2433;color:#fff;border-color:#1d2433}
 main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 h2.blk{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#3b5bcc;margin:22px 4px 8px}
@@ -57,11 +57,11 @@ footer{text-align:center;color:#889;font-size:13px;margin:20px 0}
 </header>
 <div id="chips"></div>
 <main>
-<div id="nojs">⚠️ Le JavaScript est désactivé : le planning ne peut pas s'afficher. Réactive-le dans Réglages › Apps › Safari › Avancé › JavaScript, puis recharge la page.</div>
+<div id="nojs">⚠️ Le planning ne peut pas s'afficher car le JavaScript ne s'exécute pas. Ouvre la page dans un vrai navigateur (pas dans l'aperçu de l'app Fichiers) et vérifie que JavaScript est activé.</div>
 <div id="err"></div>
 <div id="app"></div>
 </main>
-<script type="fb3f422b31c5f0c4b7970186-text/javascript">
+<script data-cfasync="false">
 (function(){
 try{
 document.getElementById('nojs').style.display='none';
@@ -128,7 +128,8 @@ R.sort(function(a,b){return a.target<b.target?-1:a.target>b.target?1:0;});
 R.forEach(function(r){r.at=place(r.target,r.s);});
 /* Report automatique : rappel non coché depuis 3 jours -> prochain soir libre */
 R.forEach(function(r){
- if(r.at&&!done[r.id]&&diff(r.at,today)>=3){cnt[r.at]--;var n=place(today,r.s);if(n){r.at=n;r.moved=1;}}
+ var v=done[r.id],ref=v||today;
+ if(r.at&&v!==1&&diff(r.at,ref)>=3){var n=place(ref,r.s);if(n){cnt[r.at]--;r.at=n;r.moved=1;}}
 });
 
 function lab(d){var t=pd(d).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1);}
@@ -163,7 +164,7 @@ function prog(){var all=document.querySelectorAll('.it input'),n=0;[].forEach.ca
  var p=all.length?Math.round(n*100/all.length):0;document.getElementById('pb').style.width=p+'%';
  document.getElementById('pt').textContent=n+' / '+all.length+' tâches cochées ('+p+' %)';}
 document.getElementById('app').addEventListener('change',function(e){var i=e.target;if(!i.getAttribute('data-id'))return;
- var id=i.getAttribute('data-id');if(i.checked)done[id]=1;else delete done[id];save();i.parentNode.classList.toggle('ok',i.checked);prog();});
+ var id=i.getAttribute('data-id');if(i.checked)done[id]=today;else delete done[id];save();i.parentNode.classList.toggle('ok',i.checked);prog();});
 prog();
 
 /* Compte à rebours */
@@ -173,7 +174,7 @@ document.getElementById('cd').textContent=nx?(nx[0]==today?'📝 Partiels aujour
 
 /* Aller à aujourd'hui */
 document.getElementById('goT').onclick=function(){var t=null;P.forEach(function(x){if(!t&&x.d>=today)t=x.d;});if(!t)t=P[P.length-1].d;
- var el=document.getElementById('d'+t);var y=el.getBoundingClientRect().top+window.pageYOffset-document.querySelector('header').offsetHeight-50;window.scrollTo({top:y,behavior:'smooth'});};
+ var el=document.getElementById('d'+t);var y=el.getBoundingClientRect().top+window.pageYOffset-document.querySelector('header').offsetHeight-12;window.scrollTo({top:y,behavior:'smooth'});};
 
 /* Bilan */
 document.getElementById('cp').onclick=function(){
@@ -182,15 +183,20 @@ document.getElementById('cp').onclick=function(){
   [].forEach.call(sec.querySelectorAll('.it'),function(it){var t=lab(d)+' : '+it.querySelector('.tx').textContent;
    if(it.querySelector('input').checked)ok.push('- '+t);else if(d<=today)ko.push('- '+t);});});
  var txt='Bilan du '+lab(today)+'\n\nFAIT :\n'+(ok.join('\n')||'- rien')+'\n\nPAS FAIT (jusqu\'à aujourd\'hui) :\n'+(ko.join('\n')||'- rien');
- function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('Bilan copié ✓ Colle-le dans le chat.');}catch(e){prompt('Copie ce texte :',txt);}document.body.removeChild(ta);}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('Bilan copié ✓ Colle-le dans le chat.');},fb);}else fb();
+ var msg='Bilan copié ✓ Colle-le dans le chat.';
+ function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);if(r)alert(msg);else prompt('Copie ce texte :',txt);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert(msg);},fb);}else fb();
 };
+
+/* Recharge si la date a changé pendant que l'appli était en arrière-plan */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&fk(new Date())!=today)location.reload();});
 
 window.addEventListener('DOMContentLoaded',function(){var st=document.getElementById('st');if(st)st.textContent='Planning chargé : '+P.length+' jours ✓';});
 var te=document.getElementById('d'+today);if(te&&!location.hash)setTimeout(function(){document.getElementById('goT').click();},300);
 }catch(err){var e=document.getElementById('err');e.style.display='block';e.textContent='Erreur : '+err.message+' — envoie une capture de ce message dans le chat.';}
 })();
 </script>
-<footer><div id="st"></div>Version 4 · 8 décembre 2026 · Fin du fichier ✓</footer>
-<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="fb3f422b31c5f0c4b7970186-|49" defer></script></body>
+<footer><div id="st"></div>Version 5 · 8 décembre 2026 · Fin du fichier ✓</footer>
+</body>
 </html>
+
